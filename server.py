@@ -13,10 +13,13 @@ def sent_analyzer():
     Endpoint mapping to analyze query text arguments for emotional sentiments.
     Returns structured summary results or error alerts.
     """
+    # Retrieve the text input from the application front-end
     text_to_analyze = request.args.get('textToAnalyze')
+    
+    # Pass the text to the detector function
     response = emotion_detector(text_to_analyze)
     
-    # Task 7: Handling blank or invalid input parameters
+    # Task 7: Handling blank, whitespace-only, or invalid input parameters
     if response['dominant_emotion'] is None:
         return "Invalid text! Please try again!"
         
@@ -26,7 +29,7 @@ def sent_analyzer():
         f"'anger': {response['anger']}, 'disgust': {response['disgust']}, "
         f"'fear': {response['fear']}, 'joy': {response['joy']} and "
         f"'sadness': {response['sadness']}. "
-        f"The dominant emotion is {response['dominant_emotion']}."
+        f"The dominant emotion is <strong>{response['dominant_emotion']}</strong>."
     )
 
 @app.route("/")
